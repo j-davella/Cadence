@@ -1,0 +1,212 @@
+# Cadence commands. Say:  solid <phrase>
+#
+#   phrase, other phrase | action
+#   * phrase | action      <- leading * = works in ANY program, "solid" optional
+#
+# Actions:
+#   shift+a        key combo (your SolidWorks shortcut); keys: ctrl shift alt win
+#                  a-z 0-9 f1-f12 esc enter tab space delete backspace up down
+#                  left right home end pgup pgdn insert period minus
+#   esc esc        several combos in a row
+#   cmd:32818      SolidWorks command ID, for tools with no shortcut key
+#   @hold ctrl     hold a modifier (multi-select) until "release"
+#   @release  @sleep  @wake  @reload
+#
+# Built in (no line needed):  solid type 2 point 5   -> types 2.5
+#                             solid value 2 point 5  -> types 2.5 + Enter
+#
+# After editing, right-click the overlay > Reload (or say "solid reload").
+# Keys below come from YOUR SolidWorks 2024 keymap (registry, 2026-12-01).
+# cmd: numbers come from SolidWorks' own sldresu.dll (tools\strings.tsv).
+
+!prefix solid
+!threshold 0.55
+!beep off
+!only_solidworks on
+
+# ─── control ─────────────────────────────────────────────
+go to sleep, stop listening, sleep          | @sleep
+wake up, start listening, wake              | @wake
+reload commands                             | @reload
+hold control, hold control key              | @hold ctrl
+hold shift                                  | @hold shift
+release, let go                             | @release
+
+# ─── any program (no "solid" needed) ─────────────────────
+* desk left                                 | ctrl+win+left
+* desk right                                | ctrl+win+right
+
+# ─── general (your keys) ─────────────────────────────────
+escape, cancel, nevermind                   | esc
+double escape                               | esc esc
+enter, okay, accept                         | enter
+tab                                         | tab
+delete                                      | delete
+undo                                        | ctrl+z
+redo                                        | ctrl+y
+save                                        | s
+save as                                     | a
+rebuild                                     | r
+force rebuild                               | ctrl+q
+close, close file                           | w
+print                                       | q
+repeat, again, repeat last                  | y
+equations                                   | shift+e
+replace model                               | i
+copy                                        | ctrl+c
+paste                                       | ctrl+v
+select all                                  | ctrl+a
+new file, new document                      | ctrl+n
+open file                                   | ctrl+o
+measure                                     | cmd:33068
+mass properties                             | cmd:34125
+make drawing                                | cmd:38254
+make assembly                               | cmd:38255
+instant three d                             | cmd:37847
+
+# ─── view ────────────────────────────────────────────────
+zoom fit, fit, zoom to fit                  | cmd:34100
+zoom in                                     | shift+z
+zoom out                                    | z
+previous view                               | ctrl+shift+z
+normal to, normal                           | ctrl+8
+front, front view                           | ctrl+1
+back, back view                             | ctrl+2
+left, left view                             | ctrl+3
+right, right view                           | ctrl+4
+top, top view                               | ctrl+5
+bottom, bottom view                         | ctrl+6
+iso, isometric                              | ctrl+7
+view orientation, views                     | space
+shaded with edges                           | cmd:38337
+shaded                                      | cmd:34105
+wireframe                                   | cmd:34102
+hidden lines removed                        | cmd:34103
+hidden lines visible                        | cmd:34104
+section view                                | cmd:33230
+redraw                                      | ctrl+r
+
+# ─── features ────────────────────────────────────────────
+extrude, extrude boss, boss extrude, boss   | shift+a
+extrude cut, cut extrude, cut               | shift+s
+revolve, revolve boss                       | cmd:32818
+revolve cut, revolved cut                   | cmd:32887
+fillet                                      | cmd:32773
+chamfer                                     | cmd:32777
+shell                                       | cmd:32842
+draft                                       | cmd:32867
+rib                                         | cmd:33233
+hole wizard, hole                           | cmd:32863
+sweep                                       | cmd:32933
+sweep cut, swept cut                        | cmd:32934
+loft                                        | cmd:32819
+loft cut, lofted cut                        | cmd:32992
+mirror, mirror feature                      | cmd:33008
+linear pattern, pattern                     | cmd:32807
+circular pattern                            | cmd:32952
+plane, new plane                            | cmd:32817
+axis                                        | cmd:32816
+coordinate system                           | cmd:33542
+combine                                     | cmd:37911
+move copy, move bodies                      | cmd:37914
+delete body, delete keep                    | cmd:38111
+split line                                  | cmd:33112
+cosmetic thread                             | cmd:33136
+wrap                                        | cmd:38179
+dome                                        | cmd:33332
+
+# ─── sheet metal ─────────────────────────────────────────
+base flange                                 | cmd:33977
+edge flange                                 | cmd:37441
+miter flange                                | cmd:34005
+sketched bend                               | cmd:34004
+flatten                                     | cmd:33354
+hem                                         | cmd:37630
+jog                                         | cmd:37784
+unfold                                      | cmd:34011
+fold                                        | cmd:34010
+insert bends                                | cmd:33148
+convert to sheet metal                      | cmd:54479
+break corner                                | cmd:37631
+
+# ─── weldments ───────────────────────────────────────────
+structural member, member                   | cmd:38263
+trim extend                                 | cmd:38264
+end cap                                     | cmd:41382
+gusset                                      | cmd:38231
+weldment                                    | cmd:38199
+fillet bead                                 | cmd:38329
+
+# ─── sketch ──────────────────────────────────────────────
+sketch, new sketch                          | cmd:32884
+exit sketch, exit                           | cmd:32894
+line                                        | f
+center line, centerline                     | cmd:32889
+midpoint line                               | cmd:52013
+circle                                      | c
+perimeter circle                            | cmd:38593
+arc, center arc, centerpoint arc            | cmd:32880
+tangent arc                                 | cmd:32940
+three point arc                             | cmd:32980
+rectangle, corner rectangle                 | cmd:32978
+center rectangle                            | cmd:43658
+angled rectangle                            | cmd:33805
+slot                                        | cmd:51655
+polygon                                     | cmd:33918
+spline                                      | cmd:32886
+point                                       | cmd:32947
+text, sketch text                           | cmd:33108
+dimension, smart dimension, dim             | d
+trim                                        | t
+extend                                      | cmd:32931
+offset                                      | cmd:32964
+convert, convert entities                   | cmd:32923
+mirror entities                             | cmd:32928
+sketch fillet                               | cmd:32929
+sketch chamfer                              | cmd:37440
+sketch pattern, linear sketch pattern       | cmd:33633
+circular sketch pattern                     | cmd:33634
+construction                                | cmd:33094
+move entities                               | cmd:38326
+rotate entities                             | cmd:38327
+fully define                                | cmd:40755
+add relation, relation                      | cmd:32945
+show relations                              | cmd:32927
+
+# ─── relations (select first, then say) ──────────────────
+horizontal                                  | h
+vertical                                    | v
+equal                                       | e
+tangent                                     | g
+parallel                                    | p
+coincident                                  | cmd:37677
+collinear                                   | cmd:37669
+concentric                                  | cmd:37674
+coradial                                    | cmd:37670
+midpoint                                    | cmd:37675
+fix, fixed                                  | cmd:37680
+perpendicular                               | cmd:37671
+symmetric                                   | cmd:37679
+
+# ─── assembly ────────────────────────────────────────────
+mate                                        | b
+insert component, insert components         | cmd:32798
+edit component                              | cmd:33149
+component pattern                           | cmd:38235
+mirror components                           | cmd:37454
+
+# ─── drawing ─────────────────────────────────────────────
+model view                                  | cmd:32973
+projected view                              | cmd:32836
+drawing section, section line               | cmd:32848
+detail view                                 | cmd:32849
+auxiliary view                              | cmd:32847
+note                                        | cmd:32851
+balloon                                     | cmd:32852
+auto balloon                                | cmd:38194
+center mark                                 | cmd:33085
+hole callout                                | cmd:33171
+model items                                 | cmd:38374
+bill of materials, bom                      | cmd:33057
+weld symbol                                 | cmd:33135
+ordinate dimension, ordinate                | cmd:34148
